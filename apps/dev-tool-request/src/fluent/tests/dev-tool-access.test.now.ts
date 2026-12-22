@@ -10,6 +10,14 @@ import { Test } from '@servicenow/sdk/core'
 //   9009234bcee64929b18c3cb0a88a6de3  item_option_new  tool
 //   00a9728bd1d54b4e8a15935a5b991718  item_option_new  other_tool
 //   82c9a961d73e465a908f689e03232371  item_option_new  justification
+//
+// The "Open a Catalog Item (SP)" steps set page and portal explicitly. SDK 4.15.0
+// defaults page to the name 'sc_cat_item', but the step needs the sp_page sys_id,
+// and the name fails with "Cannot read properties of undefined (reading 'id')".
+// These existing global records were looked up read-only on the PDI on 2026-12-22,
+// and match the out-of-box SP ATF tests there:
+//   9f12251147132100ba13a5554ee490f4  sp_page    sc_cat_item (Catalog Item)
+//   81b75d3147032100ba13a5554ee4902b  sp_portal  Service Portal (/sp)
 
 // Passing path: Tool = VS Code keeps "Tool name" hidden, and ordering creates a REQ + RITM.
 export const orderPassingPath = Test(
@@ -33,6 +41,8 @@ export const orderPassingPath = Test(
         atf.catalog_SP.openCatalogItem({
             $id: Now.ID['pass_open_item'],
             catalogItem: 'b8960591c764476f8f7d2d2a76babbce',
+            portal: '81b75d3147032100ba13a5554ee4902b',
+            page: '9f12251147132100ba13a5554ee490f4',
         })
 
         atf.catalog_SP.setVariableValue({
@@ -85,6 +95,8 @@ export const orderFailingPath = Test(
         atf.catalog_SP.openCatalogItem({
             $id: Now.ID['fail_open_item'],
             catalogItem: 'b8960591c764476f8f7d2d2a76babbce',
+            portal: '81b75d3147032100ba13a5554ee4902b',
+            page: '9f12251147132100ba13a5554ee490f4',
         })
 
         atf.catalog_SP.setVariableValue({
